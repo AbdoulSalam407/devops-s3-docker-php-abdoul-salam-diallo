@@ -13,7 +13,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Extract version
+      - name: Extract short SHA
         id: version
         run: echo "sha=${GITHUB_SHA::8}" >> $GITHUB_OUTPUT
 
@@ -23,7 +23,7 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Build and push image
+      - name: Build and push image to Docker Hub
         uses: docker/build-push-action@v5
         with:
           context: .
@@ -32,10 +32,10 @@ jobs:
             abdoulsalam742/mon-app-php:latest
             abdoulsalam742/mon-app-php:${{ steps.version.outputs.sha }}
 
-      - name: Deploy to Fly.io
+      - name: Setup Fly CLI
         uses: superfly/flyctl-actions/setup-flyctl@master
 
-      - name: Run flyctl deploy
-        run: flyctl deploy --image abdoulsalam742/mon-app-php:latest
+      - name: Deploy to Fly.io
+        run: flyctl deploy --image abdoulsalam742/mon-app-php:latest --remote-only
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
