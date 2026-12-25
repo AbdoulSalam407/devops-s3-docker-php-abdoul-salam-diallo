@@ -306,7 +306,7 @@ $php_version = phpversion();
     <!-- FOOTER -->
     <footer>
       Déployé par <span>Abdoul Salam DIALLO</span> ·
-      DevOps S3 · D-CLIC / OIF 2026 ·
+      DevOps S3 · D-CLIC / OIF 2026 · v1.1.1
       <span>Fly.io</span>
     </footer>
 
