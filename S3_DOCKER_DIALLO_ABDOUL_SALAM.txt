@@ -1,4 +1,16 @@
 Lien du dépôt GitHub — Activité S3 Docker PHP/Apache
 Abdoul Salam DIALLO
 
+Dépôt GitHub :
 https://github.com/AbdoulSalam407/devops-s3-docker-php-abdoul-salam-diallo/tree/main
+
+Application déployée en ligne :
+https://devops-s3-php.fly.dev/
+
+Endpoints disponibles :
+- Page principale   : https://devops-s3-php.fly.dev/
+- Informations      : https://devops-s3-php.fly.dev/info.php
+- Health Check      : https://devops-s3-php.fly.dev/health.php
+
+Docker Hub :
+https://hub.docker.com/r/abdoulsalam742/mon-app-php
