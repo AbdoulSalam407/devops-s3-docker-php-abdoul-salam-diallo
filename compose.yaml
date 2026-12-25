@@ -1,0 +1,11 @@
+name: tp-php
+services:
+  web:
+    image: mon-app-php:${APP_VERSION:-1.0.0}
+    build:
+      context: .
+    ports:
+      - "${APP_PORT:-8080}:80"
+    environment:
+      APP_VERSION: ${APP_VERSION:-1.0.0}
+    restart: unless-stopped
